@@ -1,0 +1,2 @@
+warning: both `/Users/terrytywang/.cargo/config` and `/Users/terrytywang/.cargo/config.toml` exist. Using `/Users/terrytywang/.cargo/config`
+error: manifest path `/Users/terrytywang/rust_space/smart-clipboard/Cargo.toml` does not exist

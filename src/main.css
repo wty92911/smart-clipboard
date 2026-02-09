@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme variables — single source of truth.
+   Use prefers-color-scheme as the CSS-level default so the correct
+   colors render BEFORE any JavaScript executes.
+   [data-theme] overrides are used when the user manually toggles. */
+
+/* Light mode values (system default or explicit) */
+:root,
+[data-theme="light"] {
+  --text-primary: rgba(0, 0, 0, 0.85);
+  --text-secondary: rgba(0, 0, 0, 0.55);
+  --text-muted: rgba(0, 0, 0, 0.35);
+  --text-subtle: rgba(0, 0, 0, 0.2);
+  --icon: rgba(0, 0, 0, 0.4);
+  --icon-muted: rgba(0, 0, 0, 0.2);
+  --icon-hover: rgba(0, 0, 0, 0.6);
+  --icon-strong-hover: rgba(0, 0, 0, 0.8);
+  --border: rgba(0, 0, 0, 0.1);
+  --hover-bg: rgba(0, 0, 0, 0.05);
+  --btn-bg: rgba(0, 0, 0, 0.08);
+  --btn-bg-hover: rgba(0, 0, 0, 0.15);
+  --btn-text: rgba(0, 0, 0, 0.7);
+  --pin: rgba(0, 0, 0, 0.3);
+  --scrollbar: rgba(0, 0, 0, 0.12);
+  --scrollbar-hover: rgba(0, 0, 0, 0.2);
+  --selection-bg: rgba(0, 0, 0, 0.12);
+  --selection-text: black;
+  --img-bg: rgba(0, 0, 0, 0.05);
+}
+
+/* Dark mode — activated by OS preference OR explicit data-theme */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --text-primary: rgba(255, 255, 255, 0.8);
+    --text-secondary: rgba(255, 255, 255, 0.6);
+    --text-muted: rgba(255, 255, 255, 0.3);
+    --text-subtle: rgba(255, 255, 255, 0.2);
+    --icon: rgba(255, 255, 255, 0.4);
+    --icon-muted: rgba(255, 255, 255, 0.2);
+    --icon-hover: rgba(255, 255, 255, 0.6);
+    --icon-strong-hover: rgba(255, 255, 255, 0.8);
+    --border: rgba(255, 255, 255, 0.08);
+    --hover-bg: rgba(255, 255, 255, 0.05);
+    --btn-bg: rgba(255, 255, 255, 0.1);
+    --btn-bg-hover: rgba(255, 255, 255, 0.2);
+    --btn-text: rgba(255, 255, 255, 0.7);
+    --pin: rgba(255, 255, 255, 0.4);
+    --scrollbar: rgba(255, 255, 255, 0.1);
+    --scrollbar-hover: rgba(255, 255, 255, 0.2);
+    --selection-bg: rgba(255, 255, 255, 0.15);
+    --selection-text: white;
+    --img-bg: rgba(255, 255, 255, 0.05);
+  }
+}
+
+/* Explicit dark override via JS toggle */
+[data-theme="dark"] {
+  --text-primary: rgba(255, 255, 255, 0.8);
+  --text-secondary: rgba(255, 255, 255, 0.6);
+  --text-muted: rgba(255, 255, 255, 0.3);
+  --text-subtle: rgba(255, 255, 255, 0.2);
+  --icon: rgba(255, 255, 255, 0.4);
+  --icon-muted: rgba(255, 255, 255, 0.2);
+  --icon-hover: rgba(255, 255, 255, 0.6);
+  --icon-strong-hover: rgba(255, 255, 255, 0.8);
+  --border: rgba(255, 255, 255, 0.08);
+  --hover-bg: rgba(255, 255, 255, 0.05);
+  --btn-bg: rgba(255, 255, 255, 0.1);
+  --btn-bg-hover: rgba(255, 255, 255, 0.2);
+  --btn-text: rgba(255, 255, 255, 0.7);
+  --pin: rgba(255, 255, 255, 0.4);
+  --scrollbar: rgba(255, 255, 255, 0.1);
+  --scrollbar-hover: rgba(255, 255, 255, 0.2);
+  --selection-bg: rgba(255, 255, 255, 0.15);
+  --selection-text: white;
+  --img-bg: rgba(255, 255, 255, 0.05);
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  height: 100vh;
+  width: 100vw;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-hover);
+}
+
+/* Selection */
+::selection {
+  background: var(--selection-bg);
+  color: var(--selection-text);
+}
+
+/* Input placeholder */
+input::placeholder {
+  color: var(--text-muted);
+}
